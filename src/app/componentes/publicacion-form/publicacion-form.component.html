@@ -1,0 +1,57 @@
+<ion-list>
+  <ion-item>
+    <ion-input
+      [(ngModel)]="tituloStr"
+      #tituloInput="ngModel"
+      required
+      position="floating"
+      minlength="5"
+      placeholder="Escribe un título para tu publicación"
+      label="Título"
+      labelPlacement="stacked"
+    ></ion-input>
+  </ion-item>
+
+  <app-camara (fotoCapturada)="onFotoTomada($event)" [reset]="limpiarCamara"></app-camara>
+
+  <ion-item>
+    <ion-input
+      [(ngModel)]="descripcionStr"
+      #descripcionInput="ngModel"
+      required
+      position="floating"
+      minlength="20"
+      placeholder="Ingresa una descripción para tu publicación"
+      label="Descripción"
+      labelPlacement="stacked"
+    ></ion-input>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-button
+      color="primary"
+      [disabled]="!tituloInput.valid || !descripcionInput.valid"
+      (click)="onAgregar()"
+      aria-label="Botón para guardar publicación"
+    >
+      <ion-text class="guardar-btn-text">Guardar</ion-text>
+    </ion-button>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-text
+      [hidden]="tituloInput.valid || tituloInput.pristine"
+      color="danger"
+    >
+      Escriba un título de 5 carácteres o más!
+    </ion-text>
+  </ion-item>
+  <ion-item lines="none">
+    <ion-text
+      [hidden]="descripcionInput.valid || descripcionInput.pristine"
+      color="danger"
+    >
+      Escriba una descripción de 20 carácteres o más!
+    </ion-text>
+  </ion-item>
+</ion-list>

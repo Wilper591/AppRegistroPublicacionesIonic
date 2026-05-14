@@ -1,0 +1,25 @@
+<ion-list class="main-container">
+  <ion-item *ngFor="let p of publicaciones">
+    <ion-img [src]="p.imagen" />
+    <ion-item lines="none" class="container-publicaciones">
+      <ion-list class="text-container" lines="none">
+        <ion-text class="text-titulo">
+          <strong>{{ p.titulo | uppercase }}</strong>
+        </ion-text>
+        <ion-text class="text-descripcion">{{ p.descripcion | titlecase }}</ion-text>
+      </ion-list>
+      <ion-item lines="none">
+        <ion-note color="medium">{{
+          p.fecha | date: "dd/MM/yyyy HH:mm"
+        }}</ion-note>
+      </ion-item>
+    </ion-item>
+    <ion-button
+      class="btn-eliminar"
+      color="danger"
+      (click)="confirmarEliminacion(p.id!)"
+    >
+      <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+    </ion-button>
+  </ion-item>
+</ion-list>
